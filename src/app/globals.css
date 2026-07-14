@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FFFAF7] text-[#1A1A1A] antialiased;
+    font-family: var(--font-inter);
+  }
+  * { @apply box-border; }
+  html { scroll-behavior: smooth; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand text-white font-semibold px-5 py-2.5 rounded-xl
+           hover:bg-brand-700 active:scale-[0.97] transition-all duration-150
+           shadow-[0_4px_14px_rgba(255,77,0,0.35)];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-brand text-brand font-semibold px-5 py-2.5 rounded-xl
+           hover:bg-brand-50 active:scale-[0.97] transition-all duration-150 bg-white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-[#666] font-medium px-4 py-2 rounded-xl
+           hover:bg-[#F5F0EE] hover:text-[#333] transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-white border border-[#EEE8E4] rounded-2xl
+           hover:border-brand-200 hover:shadow-[0_16px_40px_rgba(255,77,0,0.08)]
+           transition-all duration-200;
+  }
+
+  .input {
+    @apply w-full border-[1.5px] border-[#E8E2DE] rounded-xl px-4 py-3 text-sm
+           outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-50
+           placeholder:text-[#C0B0A8] bg-white transition-all duration-150;
+  }
+
+  .tag-open {
+    @apply bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide uppercase;
+  }
+  .tag-busy {
+    @apply bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide uppercase;
+  }
+  .tag-closed {
+    @apply bg-red-50 text-red-600 border border-red-200 text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide uppercase;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+}
